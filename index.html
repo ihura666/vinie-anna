@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Are you my friend</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville&family=EB+Garamond&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'EB Garamond', serif;
+}
+
+/* SCREENS */
+.screen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    transition: 1s ease;
+}
+
+/* FIRST SCREEN */
+#screen1 {
+    background: radial-gradient(circle at center, #f3e5d8, #d8c3a5);
+}
+
+.question {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 2rem;
+    color: #4a2c1a;
+    margin-bottom: 40px;
+}
+
+/* BUTTONS */
+.buttons {
+    position: relative;
+    width: 100%;
+    height: 250px;
+}
+
+button {
+    padding: 12px 28px;
+    border-radius: 25px;
+    border: none;
+    font-size: 15px;
+    cursor: pointer;
+    position: absolute;
+}
+
+/* YES button subtle glow */
+#yesBtn {
+    background: #6f4e37;
+    color: white;
+    left: 30%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 10px rgba(111,78,55,0.5);
+}
+
+/* NO button drifting */
+#noBtn {
+    background: #a97155;
+    color: white;
+    left: 70%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* FLOAT PARTICLES */
+.particle {
+    position: absolute;
+    font-size: 16px;
+    animation: rise 5s linear forwards;
+    opacity: 0.8;
+}
+
+@keyframes rise {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-350px); opacity: 0; }
+}
+
+/* SECOND SCREEN */
+#screen2 {
+    background: linear-gradient(135deg, #efe2d1, #d6c2a1);
+    opacity: 0;
+    pointer-events: none;
+    padding: 20px;
+}
+
+/* LETTER STYLE */
+.letter {
+    max-width: 90%;
+    padding: 30px;
+    border: 1px solid #9c7b5c;
+    background: rgba(255,255,255,0.5);
+    border-radius: 8px;
+    color: #4b2e1f;
+    font-size: 1.1rem;
+    line-height: 1.9;
+    white-space: pre-line;
+    animation: fade 2s ease forwards;
+}
+
+@keyframes fade {
+    from { opacity: 0; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* TYPEWRITER */
+.type {
+    overflow: hidden;
+    border-right: 2px solid #4b2e1f;
+    white-space: nowrap;
+    animation: typing 4s steps(80, end), blink 1s infinite;
+}
+
+@keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+@keyframes blink {
+    50% { border-color: transparent; }
+}
+
+/* SIDE DECOR */
+.side {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+}
+
+.left { left: 5px; }
+.right { right: 5px; }
+
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1 -->
+<div id="screen1" class="screen">
+    <div class="question">Are you my friend.</div>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes</button>
+        <button id="noBtn">No</button>
+    </div>
+</div>
+
+<!-- SCREEN 2 -->
+<div id="screen2" class="screen">
+
+    <div class="side left">🤍 🤎 🤍 🤎 🤍</div>
+    <div class="side right">🤎 🤍 🤎 🤍 🤎</div>
+
+    <div class="letter" id="text"></div>
+
+</div>
+
+<script>
+
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const screen1 = document.getElementById("screen1");
+const screen2 = document.getElementById("screen2");
+const textBox = document.getElementById("text");
+
+/* DRIFTING NO BUTTON */
+function driftNo() {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 100);
+
+    noBtn.style.transition = "0.4s ease";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseenter", driftNo);
+noBtn.addEventListener("touchstart", (e) => {
+    e.preventDefault();
+    driftNo();
+});
+
+/* PARTICLES */
+function particles() {
+    for (let i = 0; i < 40; i++) {
+        let p = document.createElement("div");
+        p.className = "particle";
+        p.innerHTML = ["🤍","🤎","✨"][Math.floor(Math.random()*3)];
+
+        p.style.left = (window.innerWidth/2 + Math.random()*200 - 100) + "px";
+        p.style.top = (window.innerHeight/2 + Math.random()*200 - 100) + "px";
+
+        document.body.appendChild(p);
+        setTimeout(()=>p.remove(),5000);
+    }
+}
+
+/* NEW TEXT */
+const message = `DEAR ANNA,
+SOME CONNECTIONS NEVER ASK FOR A NAME, YET THEY STAY.
+
+NOT QUITE LOVE, NOT JUST DISTANCE — SOMETHING QUIETER, SOMETHING THAT REMAINS.
+
+YOU FEEL FAMILIAR, LIKE A STORY I NEVER WROTE BUT SOMEHOW ALWAYS KNEW.
+
+AND EVEN IN SILENCE, IN THE SPACES BETWEEN WORDS, I WOULD STILL STAND WITH YOU.
+
+FOR THAT… I AM GRATEFUL IN WAYS I CANNOT FULLY EXPLAIN.
+YOURS CHILDISH, VINCENT IHURA`;
+
+/* TYPE EFFECT */
+function typeWriter(text, element, speed = 40) {
+    let i = 0;
+    function typing() {
+        if (i < text.length) {
+            element.innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typing, speed);
+        }
+    }
+    typing();
+}
+
+/* YES CLICK */
+yesBtn.onclick = () => {
+    particles();
+
+    setTimeout(() => {
+        screen1.style.opacity = "0";
+        setTimeout(() => {
+            screen1.style.display = "none";
+            screen2.style.opacity = "1";
+            screen2.style.pointerEvents = "all";
+            typeWriter(message, textBox);
+        }, 700);
+    }, 1200);
+};
+
+</script>
+
+</body>
+</html>
